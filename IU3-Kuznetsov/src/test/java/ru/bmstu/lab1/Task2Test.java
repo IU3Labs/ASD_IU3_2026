@@ -1,17 +1,27 @@
 package ru.bmstu.lab1;
 
-import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
 
 class Task2Test {
     @Test
-    void shouldFindFirstIndex() {
-        int[] arr = {4, 8, 15, 16};
-        int target = 15;
-        int result = -1;
-        for (int i = 0; i < arr.length; i++) {
-            if (arr[i] == target) { result = i; break; }
-        }
-        assertEquals(2, result);
+    void shouldHandleFirst() {
+        assertEquals("0" + "\n", ConsoleTestSupport.run("4 4 8 4 16 4", Task2::main));
+    }
+
+    @Test
+    void shouldHandleMiddle() {
+        assertEquals("2" + "\n", ConsoleTestSupport.run("4 4 8 15 16 15", Task2::main));
+    }
+
+    @Test
+    void shouldHandleAbsent() {
+        assertEquals("-1" + "\n", ConsoleTestSupport.run("3 1 2 3 5", Task2::main));
+    }
+
+    @Test
+    void shouldHandleLast() {
+        assertEquals("1" + "\n", ConsoleTestSupport.run("2 1 2 2", Task2::main));
     }
 }

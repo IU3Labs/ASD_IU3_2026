@@ -1,17 +1,22 @@
 package ru.bmstu.lab1;
 
-import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
 
 class Task10Test {
     @Test
-    void shouldFindLastMultiple() {
-        int[] arr = {2, 4, 5, 6};
-        int k = 2;
-        int last = -1;
-        for (int i = 0; i < arr.length; i++) {
-            if (arr[i] % k == 0) last = i;
-        }
-        assertEquals(3, last);
+    void shouldHandleLast() {
+        assertEquals("3" + "\n", ConsoleTestSupport.run("4 2 4 5 6 2", Task10::main));
+    }
+
+    @Test
+    void shouldHandleNone() {
+        assertEquals("-1" + "\n", ConsoleTestSupport.run("3 1 3 5 2", Task10::main));
+    }
+
+    @Test
+    void shouldHandleNegativeDivisor() {
+        assertEquals("1" + "\n", ConsoleTestSupport.run("4 -4 0 3 5 -2", Task10::main));
     }
 }

@@ -1,19 +1,27 @@
 package ru.bmstu.lab1;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 class Task49Test {
     @Test
-    void shouldCalculateRowSums() {
-        int[][] matrix = {{1, 2}, {3, 4}};
-        int[] expected = {3, 7};
-        int[] actual = new int[2];
-        for (int i = 0; i < 2; i++) {
-            int sum = 0;
-            for (int j = 0; j < 2; j++) sum += matrix[i][j];
-            actual[i] = sum;
-        }
-        assertArrayEquals(expected, actual);
+    void shouldHandleSquare() {
+        assertEquals("3 7" + "\n", ConsoleTestSupport.run("2 2 1 2 3 4", Task49::main));
+    }
+
+    @Test
+    void shouldHandleRow() {
+        assertEquals("3" + "\n", ConsoleTestSupport.run("1 2 1 2", Task49::main));
+    }
+
+    @Test
+    void shouldHandleColumn() {
+        assertEquals("1 2 3" + "\n", ConsoleTestSupport.run("3 1 1 2 3", Task49::main));
+    }
+
+    @Test
+    void shouldHandleOverflow() {
+        assertEquals("4294967294" + "\n", ConsoleTestSupport.run("1 2 2147483647 2147483647", Task49::main));
     }
 }

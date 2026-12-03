@@ -1,14 +1,22 @@
 package ru.bmstu.lab1;
 
-import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
 
 class Task3Test {
     @Test
-    void shouldCountOccurrences() {
-        int[] arr = {1, 2, 1, 3};
-        int count = 0;
-        for (int x : arr) if (x == 1) count++;
-        assertEquals(2, count);
+    void shouldHandleSeveral() {
+        assertEquals("2" + "\n", ConsoleTestSupport.run("4 1 2 1 3 1", Task3::main));
+    }
+
+    @Test
+    void shouldHandleNone() {
+        assertEquals("0" + "\n", ConsoleTestSupport.run("3 1 2 3 5", Task3::main));
+    }
+
+    @Test
+    void shouldHandleAll() {
+        assertEquals("3" + "\n", ConsoleTestSupport.run("3 1 1 1 1", Task3::main));
     }
 }

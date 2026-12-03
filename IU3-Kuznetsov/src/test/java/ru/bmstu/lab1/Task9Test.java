@@ -1,16 +1,27 @@
 package ru.bmstu.lab1;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Task9Test {
     @Test
-    void shouldCheckSorted() {
-        int[] arr = {1, 2, 3};
-        boolean isSorted = true;
-        for (int i = 1; i < arr.length; i++) {
-            if (arr[i] < arr[i - 1]) { isSorted = false; break; }
-        }
-        assertTrue(isSorted);
+    void shouldHandleSorted() {
+        assertEquals("YES" + "\n", ConsoleTestSupport.run("3 1 2 3", Task9::main));
+    }
+
+    @Test
+    void shouldHandleUnsorted() {
+        assertEquals("NO" + "\n", ConsoleTestSupport.run("3 3 2 1", Task9::main));
+    }
+
+    @Test
+    void shouldHandleEqual() {
+        assertEquals("YES" + "\n", ConsoleTestSupport.run("3 1 1 1", Task9::main));
+    }
+
+    @Test
+    void shouldHandleLateFailure() {
+        assertEquals("NO" + "\n", ConsoleTestSupport.run("4 1 2 3 0", Task9::main));
     }
 }
