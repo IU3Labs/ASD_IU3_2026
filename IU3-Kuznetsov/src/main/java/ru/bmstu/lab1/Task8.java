@@ -1,30 +1,64 @@
 package ru.bmstu.lab1;
+
 import java.util.Scanner;
+
 /**
  * Задача 8. Фильтрация по знаку.
  */
 public class Task8 {
+    /**
+     * Читает данные из стандартного ввода и выводит результат.
+     *
+     * @param args аргументы командной строки (не используются)
+     */
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int[] arr = new int[n];
-        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();
-        int posCount = 0, negCount = 0;
-        for (int i = 0; i < n; i++) {
-            if (arr[i] > 0) posCount++;
-            else if (arr[i] < 0) negCount++;
+        try (Scanner sc = new Scanner(System.in)) {
+            int n = sc.nextInt();
+            int[] arr = new int[n];
+            for (int i = 0; i < n; i++) {
+                arr[i] = sc.nextInt();
+            }
+            int[] counts = countSigns(arr);
+            int[] pos = new int[counts[0]];
+            int[] neg = new int[counts[1]];
+            fillArrays(arr, pos, neg);
+            printArray(pos);
+            printArray(neg);
         }
-        int[] pos = new int[posCount];
-        int[] neg = new int[negCount];
-        int p = 0, ng = 0;
-        for (int i = 0; i < n; i++) {
-            if (arr[i] > 0) pos[p++] = arr[i];
-            else if (arr[i] < 0) neg[ng++] = arr[i];
+    }
+
+    private static int[] countSigns(int[] arr) {
+        int posCount = 0;
+        int negCount = 0;
+        for (int value : arr) {
+            if (value > 0) {
+                posCount++;
+            } else if (value < 0) {
+                negCount++;
+            }
         }
-        for (int x : pos) System.out.print(x + " ");
+        return new int[]{posCount, negCount};
+    }
+
+    private static void fillArrays(int[] arr, int[] pos, int[] neg) {
+        int p = 0;
+        int ng = 0;
+        for (int value : arr) {
+            if (value > 0) {
+                pos[p++] = value;
+            } else if (value < 0) {
+                neg[ng++] = value;
+            }
+        }
+    }
+
+    private static void printArray(int[] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            if (i != 0) {
+                System.out.print(" ");
+            }
+            System.out.print(arr[i]);
+        }
         System.out.println();
-        for (int x : neg) System.out.print(x + " ");
-        System.out.println();
-        sc.close();
     }
 }

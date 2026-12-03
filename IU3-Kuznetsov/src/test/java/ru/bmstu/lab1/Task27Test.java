@@ -1,14 +1,23 @@
 package ru.bmstu.lab1;
 
-import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
 
 class Task27Test {
     @Test
-    void shouldSumSquares() {
-        int[] arr = {2, 3};
-        long sum = 0;
-        for (int x : arr) sum += x * x;
-        assertEquals(13, sum);
+    void shouldHandleRegular() {
+        assertEquals("13" + "\n", ConsoleTestSupport.run("2 2 3", Task27::main));
+    }
+
+    @Test
+    void shouldHandleNegative() {
+        assertEquals("13" + "\n", ConsoleTestSupport.run("2 -2 3", Task27::main));
+    }
+
+    @Test
+    void shouldHandleBeyondLong() {
+        assertEquals("13835058055282163712\n",
+                ConsoleTestSupport.run("3 -2147483648 -2147483648 -2147483648", Task27::main));
     }
 }
