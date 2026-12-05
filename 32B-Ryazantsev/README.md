@@ -20,12 +20,12 @@
 
 ## Проверка
 
-Требуются JDK 25 и Maven
+Для сборки модуля нужны Maven и JDK 23 или новее
 
 Из корня репозитория:
 
 ```sh
-mvn -pl 32B-Ryazantsev -am clean verify
+mvn -f 32B-Ryazantsev/pom.xml clean verify
 ```
 
 JUnit проверяет обычные случаи, граничные значения и некорректные входные данные
