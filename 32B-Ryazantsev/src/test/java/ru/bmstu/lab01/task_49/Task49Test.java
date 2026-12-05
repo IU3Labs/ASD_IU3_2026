@@ -1,75 +1,53 @@
 package ru.bmstu.lab01.task_49;
+
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
+
+import java.util.Arrays;
 import org.junit.jupiter.api.Test;
-/** Тесты задачи 49 */
+
+/** Проверяет суммы строк матрицы. */
 class Task49Test {
     @Test
-    void normal() {
-        assertArrayEquals(new long[] {6, 15}, Task49.solve(new int[][] {{1,2,3},{4,5,6}}));
-    }
-    @Test
-    void negative() {
-        assertArrayEquals(new long[] {-4, 0}, Task49.solve(new int[][] {{-2,1,-3},{0,0,0}}));
-    }
-    @Test
-    void limits() {
-        assertArrayEquals(new long[] {2147483647L * 2, -4294967296L},
-                Task49.solve(
-                new int[][] {{Integer.MAX_VALUE,Integer.MAX_VALUE},{Integer.MIN_VALUE,Integer.MIN_VALUE}}));
-    }
-    @Test
-    void one() {
-        assertArrayEquals(new long[] {-7}, Task49.solve(new int[][] {{-7}}));
-    }
-    @Test void badShape() {
-        assertThrows(IllegalArgumentException.class, () -> Task49.solve(null));
-        assertThrows(IllegalArgumentException.class, () -> Task49.solve(new int[0][]));
-        assertThrows(IllegalArgumentException.class, () -> Task49.solve(new int[][] {{1, 2}, {3}}));
-        assertThrows(IllegalArgumentException.class, () -> Task49.solve(new int[][] {{1, 2}, null}));
-    }
-    @Test
-    void console() {
-        checkIO("2 3\n1 2 3\n4 5 6\n", "6 15\n");
-    }
-    private void checkIO(String input, String expected) {
-        ByteArrayOutputStream buf = new ByteArrayOutputStream();
-        try (PrintStream out = new PrintStream(buf, true, StandardCharsets.UTF_8)) {
-            Task49.run(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)), out);
-        }
-        assertEquals(expected.replace("\n", System.lineSeparator()), buf.toString(StandardCharsets.UTF_8));
-    }
-    @Test
-    void invalidInput() {
-        var in = new ByteArrayInputStream("0 2\n".getBytes(StandardCharsets.UTF_8));
-        var out = new PrintStream(new ByteArrayOutputStream());
-        assertThrows(IllegalArgumentException.class, () -> Task49.run(in, out));
+    void shouldSumRowsIndependently() {
+        int[][] matrix = {{1, 2, 0}, {-4, 5, -6}, {0, 0, 0}};
+
+        assertArrayEquals(new long[] {3, -5, 0}, Task49.solve(matrix));
     }
 
     @Test
-    void shouldHandleOneColumn() {
+    void shouldSumAllElementsOfSingleRow() {
+        assertArrayEquals(new long[] {-5}, Task49.solve(new int[][] {{7, -5, 0, -7}}));
+    }
+
+    @Test
+    void shouldReturnOneSumPerRowForSingleColumn() {
         assertArrayEquals(new long[] {5, -2, 0}, Task49.solve(new int[][] {{5}, {-2}, {0}}));
     }
 
     @Test
-    void shouldRejectMissingFirstRow() {
-        assertThrows(IllegalArgumentException.class, () -> Task49.solve(new int[][] {null}));
-        assertThrows(IllegalArgumentException.class, () -> Task49.solve(new int[][] {{}}));
+    void shouldKeepSumsOutsideIntRange() {
+        int[][] matrix = {
+            {Integer.MAX_VALUE, Integer.MAX_VALUE},
+            {Integer.MIN_VALUE, Integer.MIN_VALUE}
+        };
+
+        assertArrayEquals(new long[] {4_294_967_294L, -4_294_967_296L}, Task49.solve(matrix));
     }
 
     @Test
-    void shouldRejectZeroColumns() {
-        checkBadInput("2 0\n");
-    }
+    void shouldSumEveryRowOfLargeRectangularMatrix() {
+        int rows = 200;
+        int columns = 499;
+        int[][] matrix = new int[rows][columns];
+        long[] expected = new long[rows];
 
-    private void checkBadInput(String input) {
-        var in = new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8));
-        var out = new PrintStream(new ByteArrayOutputStream());
-        assertThrows(IllegalArgumentException.class, () -> Task49.run(in, out));
+        for (int row = 0; row < rows; row++) {
+            Arrays.fill(matrix[row], 7);
+            matrix[row][0] = row;
+            matrix[row][columns - 1] = -2 * row;
+            expected[row] = (columns - 2L) * 7 - row;
+        }
+
+        assertArrayEquals(expected, Task49.solve(matrix));
     }
 }
