@@ -1,0 +1,3 @@
+package task_4; import org.junit.jupiter.api.Test; import java.util.*; import java.io.*; import static org.junit.jupiter.api.Assertions.*;
+class Task4Test { @Test void indices(){assertArrayEquals(new int[]{0,2,4},Task4.allIndices(new int[]{5,1,5,2,5},5));assertArrayEquals(new int[]{},Task4.allIndices(new int[]{1,2},9));} @Test void cliAndNull(){StringWriter w=new StringWriter();Task4.solve(new Scanner("5 5 1 5 2 5 5"),new PrintWriter(w,true));assertEquals("0 2 4",w.toString().trim());assertThrows(NullPointerException.class,()->Task4.allIndices(null,0));}  @Test void mainAndConstructor() throws Exception{ support.CliTest.assertCliAndConstructor(Task4.class, "5 5 1 5 2 5 5", "0 2 4"); }
+}

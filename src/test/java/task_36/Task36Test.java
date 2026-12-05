@@ -1,0 +1,3 @@
+package task_36; import org.junit.jupiter.api.Test; import java.util.*; import java.io.*; import static org.junit.jupiter.api.Assertions.*;
+class Task36Test { @Test void runningSums(){assertArrayEquals(new long[]{1,3,6,10},Task36.runningSum(new int[]{1,2,3,4}));assertArrayEquals(new long[]{-2,-5},Task36.runningSum(new int[]{-2,-3}));assertArrayEquals(new long[]{},Task36.runningSum(new int[]{}));} @Test void cliAndNull(){StringWriter w=new StringWriter();Task36.solve(new Scanner("4 1 2 3 4"),new PrintWriter(w,true));assertEquals("1 3 6 10",w.toString().trim());assertThrows(NullPointerException.class,()->Task36.runningSum(null));}  @Test void mainAndConstructor() throws Exception{ support.CliTest.assertCliAndConstructor(Task36.class, "4 1 2 3 4", "1 3 6 10"); }
+}

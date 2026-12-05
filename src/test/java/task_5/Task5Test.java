@@ -1,0 +1,3 @@
+package task_5; import org.junit.jupiter.api.Test; import java.util.*; import java.io.*; import static org.junit.jupiter.api.Assertions.*;
+class Task5Test { @Test void sumEvenPositions(){assertEquals(9,Task5.sumEvenIndices(new int[]{1,2,3,4,5}));assertEquals(-3,Task5.sumEvenIndices(new int[]{-3,8}));assertEquals(0,Task5.sumEvenIndices(new int[]{}));} @Test void cliAndNull(){StringWriter w=new StringWriter();Task5.solve(new Scanner("5 1 2 3 4 5"),new PrintWriter(w,true));assertEquals("9",w.toString().trim());assertThrows(NullPointerException.class,()->Task5.sumEvenIndices(null));}  @Test void mainAndConstructor() throws Exception{ support.CliTest.assertCliAndConstructor(Task5.class, "5 1 2 3 4 5", "9"); }
+}

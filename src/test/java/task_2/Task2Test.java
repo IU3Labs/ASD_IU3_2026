@@ -1,0 +1,3 @@
+package task_2; import org.junit.jupiter.api.Test; import java.util.*; import java.io.*; import static org.junit.jupiter.api.Assertions.*;
+class Task2Test { @Test void firstAndMissing(){assertEquals(1,Task2.firstIndex(new int[]{4,7,7,2},7));assertEquals(-1,Task2.firstIndex(new int[]{1,2},9));assertEquals(-1,Task2.firstIndex(new int[]{},1));} @Test void cliAndNull(){StringWriter w=new StringWriter();Task2.solve(new Scanner("3 1 5 2 5"),new PrintWriter(w,true));assertEquals("1",w.toString().trim());assertThrows(NullPointerException.class,()->Task2.firstIndex(null,1));}  @Test void mainAndConstructor() throws Exception{ support.CliTest.assertCliAndConstructor(Task2.class, "3 1 5 2 5", "1"); }
+}

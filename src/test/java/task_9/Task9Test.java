@@ -1,0 +1,3 @@
+package task_9; import org.junit.jupiter.api.Test; import java.util.*; import java.io.*; import static org.junit.jupiter.api.Assertions.*;
+class Task9Test { @Test void sortedChecks(){assertTrue(Task9.isNonDecreasing(new int[]{1,1,2,9}));assertFalse(Task9.isNonDecreasing(new int[]{1,3,2}));assertTrue(Task9.isNonDecreasing(new int[]{}));} @Test void cliAndNull(){StringWriter w=new StringWriter();Task9.solve(new Scanner("3 1 3 2"),new PrintWriter(w,true));assertEquals("NO",w.toString().trim());assertThrows(NullPointerException.class,()->Task9.isNonDecreasing(null));}  @Test void mainAndConstructor() throws Exception{ support.CliTest.assertCliAndConstructor(Task9.class, "3 1 3 2", "NO"); }
+}

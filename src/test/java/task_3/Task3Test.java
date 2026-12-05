@@ -1,0 +1,3 @@
+package task_3; import org.junit.jupiter.api.Test; import java.util.*; import java.io.*; import static org.junit.jupiter.api.Assertions.*;
+class Task3Test { @Test void countCases(){assertEquals(3,Task3.countOccurrences(new int[]{2,1,2,2},2));assertEquals(0,Task3.countOccurrences(new int[]{1,2},8));assertEquals(0,Task3.countOccurrences(new int[]{},1));} @Test void cliAndNull(){StringWriter w=new StringWriter();Task3.solve(new Scanner("4 2 1 2 2 2"),new PrintWriter(w,true));assertEquals("3",w.toString().trim());assertThrows(NullPointerException.class,()->Task3.countOccurrences(null,1));}  @Test void mainAndConstructor() throws Exception{ support.CliTest.assertCliAndConstructor(Task3.class, "4 2 1 2 2 2", "3"); }
+}

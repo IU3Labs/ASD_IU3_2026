@@ -1,0 +1,3 @@
+package task_25; import org.junit.jupiter.api.Test; import java.util.*; import java.io.*; import static org.junit.jupiter.api.Assertions.*;
+class Task25Test { @Test void sumCases(){assertEquals(6,Task25.sum(new int[]{1,2,3}));assertEquals(-6,Task25.sum(new int[]{-1,-2,-3}));assertEquals(0,Task25.sum(new int[]{}));assertEquals(4294967294L,Task25.sum(new int[]{Integer.MAX_VALUE,Integer.MAX_VALUE}));} @Test void cliAndNull(){StringWriter w=new StringWriter();Task25.solve(new Scanner("3 1 2 3"),new PrintWriter(w,true));assertEquals("6",w.toString().trim());assertThrows(NullPointerException.class,()->Task25.sum(null));}  @Test void mainAndConstructor() throws Exception{ support.CliTest.assertCliAndConstructor(Task25.class, "3 1 2 3", "6"); }
+}

@@ -1,0 +1,3 @@
+package task_1; import org.junit.jupiter.api.Test; import java.util.*; import java.io.*; import static org.junit.jupiter.api.Assertions.*;
+class Task1Test { @Test void minMaxAndCli(){assertArrayEquals(new int[]{-8,9},Task1.minMax(new int[]{3,-8,9,0}));Scanner s=new Scanner("4 3 -8 9 0");StringWriter w=new StringWriter();Task1.solve(s,new PrintWriter(w,true));assertEquals("-8 9",w.toString().trim());} @Test void singletonAndEmpty(){assertArrayEquals(new int[]{4,4},Task1.minMax(new int[]{4}));assertThrows(IllegalArgumentException.class,()->Task1.minMax(new int[]{}));assertThrows(NullPointerException.class,()->Task1.minMax(null));}  @Test void mainAndConstructor() throws Exception{ support.CliTest.assertCliAndConstructor(Task1.class, "4 3 -8 9 0", "-8 9"); }
+}
