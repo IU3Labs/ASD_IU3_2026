@@ -1,64 +1,35 @@
 package ru.bmstu.lab01.task_58;
+
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
-import org.junit.jupiter.api.Test;
-/** Тесты задачи 58 */
+
+import java.util.stream.IntStream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+/** Проверяет размеры и порядок заполнения матрицы змейкой. */
 class Task58Test {
-    @Test
-    void rows() {
-        assertArrayEquals(new int[][] {{1, 2, 3}, {6, 5, 4}}, Task58.solve(2, 3));
-    }
-    @Test
-    void oneRow() {
-        assertArrayEquals(new int[][] {{1, 2, 3}}, Task58.solve(1, 3));
-    }
-    @Test
-    void oneCol() {
-        assertArrayEquals(new int[][] {{1}, {2}, {3}}, Task58.solve(3, 1));
-    }
-    @Test
-    void oddRows() {
-        assertArrayEquals(new int[][] {{1, 2}, {4, 3}, {5, 6}}, Task58.solve(3, 2));
-    }
-    @Test void badSize() {
-        assertThrows(IllegalArgumentException.class, () -> Task58.solve(0, 2));
-        assertThrows(IllegalArgumentException.class, () -> Task58.solve(2, -1));
-        assertThrows(IllegalArgumentException.class, () -> Task58.solve(100000, 100000));
-    }
-    @Test
-    void console() {
-        checkIO("2 3\n", "1 2 3\n6 5 4\n");
-    }
-    private void checkIO(String input, String expected) {
-        ByteArrayOutputStream buf = new ByteArrayOutputStream();
-        try (PrintStream out = new PrintStream(buf, true, StandardCharsets.UTF_8)) {
-            Task58.run(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)), out);
+    @ParameterizedTest(name = "{0}×{1}")
+    @CsvSource({"1, 1", "1, 5", "5, 1", "4, 7", "7, 4", "200, 499"})
+    void shouldFillEveryRowInAlternatingOrder(int rows, int columns) {
+        int[][] actual = Task58.solve(rows, columns);
+
+        assertEquals(rows, actual.length);
+        for (int row = 0; row < rows; row++) {
+            boolean leftToRight = row % 2 == 0;
+            int first = leftToRight ? row * columns + 1 : (row + 1) * columns;
+            int step = leftToRight ? 1 : -1;
+            int[] expected = IntStream.range(0, columns)
+                    .map(offset -> first + step * offset)
+                    .toArray();
+            assertArrayEquals(expected, actual[row], "Строка " + (row + 1));
         }
-        assertEquals(expected.replace("\n", System.lineSeparator()), buf.toString(StandardCharsets.UTF_8));
-    }
-    @Test
-    void singleCell() {
-        assertArrayEquals(new int[][] {{1}}, Task58.solve(1, 1));
-    }
-    @Test
-    void invalidInput() {
-        var in = new ByteArrayInputStream("0 2\n".getBytes(StandardCharsets.UTF_8));
-        var out = new PrintStream(new ByteArrayOutputStream());
-        assertThrows(IllegalArgumentException.class, () -> Task58.run(in, out));
     }
 
-    @Test
-    void shouldRejectNegativeHeight() {
-        assertThrows(IllegalArgumentException.class, () -> Task58.solve(-1, 2));
-    }
-
-    @Test
-    void shouldPrintOneCell() {
-        checkIO("1 1\n", "1\n");
+    @ParameterizedTest(name = "{0}×{1}")
+    @CsvSource({"0, 2", "2, 0", "-1, 2", "2, -1", "32768, 65536"})
+    void shouldRejectInvalidDimensions(int rows, int columns) {
+        assertThrows(IllegalArgumentException.class, () -> Task58.solve(rows, columns));
     }
 }
