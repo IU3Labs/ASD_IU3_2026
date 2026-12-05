@@ -28,6 +28,7 @@
         <module>31-Gabitov</module>
         <module>31-Ryzhilo</module>
         <module>Kopeykin_33</module>
+        <module>32B-Ryazantsev</module>
     </modules>
     <properties>
         <maven.compiler.source>23</maven.compiler.source>
