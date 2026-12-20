@@ -20,4 +20,16 @@ class Task27Test {
         assertEquals("13835058055282163712\n",
                 ConsoleTestSupport.run("3 -2147483648 -2147483648 -2147483648", Task27::main));
     }
+
+    @Test
+    void shouldHandleMinimumLength() {
+        assertEquals("10\n", ConsoleTestSupport.run("2 -3 -1", Task27::main));
+    }
+
+    @Test
+    void shouldHandleMaximumLength() {
+        String input = "99999" + " 1".repeat(99_999);
+        String expected = "99999\n";
+        assertEquals(expected, ConsoleTestSupport.run(input, Task27::main));
+    }
 }
