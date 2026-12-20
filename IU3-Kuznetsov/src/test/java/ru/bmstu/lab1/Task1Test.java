@@ -24,4 +24,16 @@ class Task1Test {
     void shouldHandleIncreasing() {
         assertEquals("1 3" + "\n", ConsoleTestSupport.run("3 1 2 3", Task1::main));
     }
+
+    @Test
+    void shouldHandleMinimumLength() {
+        assertEquals("-3 -1\n", ConsoleTestSupport.run("2 -3 -1", Task1::main));
+    }
+
+    @Test
+    void shouldHandleMaximumLength() {
+        String input = "99999" + " 1".repeat(99_999);
+        String expected = "1 1\n";
+        assertEquals(expected, ConsoleTestSupport.run(input, Task1::main));
+    }
 }
