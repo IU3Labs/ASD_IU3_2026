@@ -24,4 +24,16 @@ class Task9Test {
     void shouldHandleLateFailure() {
         assertEquals("NO" + "\n", ConsoleTestSupport.run("4 1 2 3 0", Task9::main));
     }
+
+    @Test
+    void shouldHandleMinimumLength() {
+        assertEquals("YES\n", ConsoleTestSupport.run("2 -3 -3", Task9::main));
+    }
+
+    @Test
+    void shouldHandleMaximumLength() {
+        String input = "99999" + " 1".repeat(99_999);
+        String expected = "YES\n";
+        assertEquals(expected, ConsoleTestSupport.run(input, Task9::main));
+    }
 }
