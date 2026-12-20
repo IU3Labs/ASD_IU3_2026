@@ -24,4 +24,16 @@ class Task8Test {
     void shouldHandleZeros() {
         assertEquals("\n" + "\n", ConsoleTestSupport.run("2 0 0", Task8::main));
     }
+
+    @Test
+    void shouldHandleMinimumLength() {
+        assertEquals("\n-3 -1\n", ConsoleTestSupport.run("2 -3 -1", Task8::main));
+    }
+
+    @Test
+    void shouldHandleMaximumLength() {
+        String input = "99999" + " 1".repeat(99_999);
+        String expected = "1 ".repeat(99_998) + "1\n\n";
+        assertEquals(expected, ConsoleTestSupport.run(input, Task8::main));
+    }
 }
