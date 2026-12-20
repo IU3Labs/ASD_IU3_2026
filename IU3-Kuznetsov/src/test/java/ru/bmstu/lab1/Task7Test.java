@@ -24,4 +24,18 @@ class Task7Test {
     void shouldHandleMinimumBoundary() {
         assertEquals("-2147483648" + "\n", ConsoleTestSupport.run("2 -2147483648 -2147483647", Task7::main));
     }
+
+    @Test
+    void shouldHandleMinimumLength() {
+        assertEquals("-3\n", ConsoleTestSupport.run("2 -3 -1", Task7::main));
+    }
+
+    @Test
+    void shouldHandleMaximumLength() {
+        StringBuilder input = new StringBuilder("99999");
+        for (int i = 0; i < 99_999; i++) {
+            input.append(' ').append(i);
+        }
+        assertEquals("99997\n", ConsoleTestSupport.run(input.toString(), Task7::main));
+    }
 }
