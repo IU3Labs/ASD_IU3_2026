@@ -13,7 +13,7 @@ public class Task4 {
              if (arr[i] == x) cnt++;
         }
         int[] res = new int[cnt];
-         
+
         int k = 0;
         for (int i = 0; i < arr.length; i++) {
             if (arr[i] == x) {
