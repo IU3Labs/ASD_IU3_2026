@@ -1,14 +1,16 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 15. Пузырьковая сортировка с подсчётом обменов.
  */
 public class Task15 {
 
-    public record Result(int[] sortedArray, int swapCount) {}
+    public record Result(int[] sortedArray, long swapCount) {}
 
     public static Result bubbleSort(int[] arr) {
-        int k = 0;
+        long k = 0;
         int n = arr.length;
 
         for (int i = 0; i < n - 1; i++) {
@@ -28,5 +30,12 @@ public class Task15 {
         }
 
         return new Result(arr, k);
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        Result result = bubbleSort(Lab1Console.readArray(input));
+        Lab1Console.printArray(result.sortedArray());
+        System.out.println(result.swapCount());
     }
 }

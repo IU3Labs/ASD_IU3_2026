@@ -1,16 +1,18 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 49. Сумма строк матрицы.
  */
 public class Task49 {
 
-    public static int[] rowSums(int[][] matrix) {
+    public static long[] rowSums(int[][] matrix) {
         int n = matrix.length;
-        int[] res = new int[n];
+        long[] res = new long[n];
 
         for (int i = 0; i < n; i++) {
-            int s = 0;
+            long s = 0;
             for (int j = 0; j < matrix[i].length; j++) {
                 s += matrix[i][j];
             }
@@ -18,5 +20,10 @@ public class Task49 {
         }
 
         return res;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        Lab1Console.printArray(rowSums(Lab1Console.readMatrix(input)));
     }
 }

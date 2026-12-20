@@ -1,5 +1,7 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 25. Сумма элементов массива.
  */
@@ -11,5 +13,10 @@ public class Task25 {
             s += arr[i];
         }
         return s;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.println(sum(Lab1Console.readArray(input)));
     }
 }

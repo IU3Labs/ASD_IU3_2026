@@ -1,5 +1,8 @@
 package ru.bmstu.lab1;
 
+import java.util.Arrays;
+import java.util.Scanner;
+
 /**
  * Задача 28. Медиана массива.
  */
@@ -9,18 +12,17 @@ public class Task28 {
         int n = arr.length;
         int[] a = arr.clone();
 
-        for (int i = 1; i < n; i++) {
-            for (int j = i; j > 0 && a[j - 1] > a[j]; j--) {
-                int tmp = a[j];
-                a[j] = a[j - 1];
-                a[j - 1] = tmp;
-            }
-        }
+        Arrays.sort(a);
 
         if (n % 2 != 0) {
             return (double) a[n / 2];
         } else {
-            return (a[n / 2 - 1] + a[n / 2]) / 2.0;
+            return ((long) a[n / 2 - 1] + a[n / 2]) / 2.0;
         }
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.println(findMedian(Lab1Console.readArray(input)));
     }
 }

@@ -1,5 +1,7 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 37. Разворот массива.
  */
@@ -18,5 +20,10 @@ public class Task37 {
         }
 
         return arr;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        Lab1Console.printArray(reverse(Lab1Console.readArray(input)));
     }
 }

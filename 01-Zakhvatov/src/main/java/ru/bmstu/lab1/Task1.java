@@ -1,5 +1,7 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 1. Максимум и минимум.
  */
@@ -19,5 +21,10 @@ public class Task1 {
         }
 
         return new int[]{min, max};
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        Lab1Console.printArray(findMinMax(Lab1Console.readArray(input)));
     }
 }

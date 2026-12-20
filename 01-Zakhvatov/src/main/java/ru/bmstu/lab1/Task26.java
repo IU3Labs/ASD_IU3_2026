@@ -1,5 +1,7 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 26. Произведение элементов по модулю 10^9 + 7.
  */
@@ -17,5 +19,10 @@ public class Task26 {
         }
 
         return p;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.println(product(Lab1Console.readArray(input)));
     }
 }

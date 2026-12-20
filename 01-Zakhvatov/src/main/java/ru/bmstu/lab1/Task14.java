@@ -1,5 +1,7 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 14. Сортировка вставками.
  */
@@ -14,5 +16,10 @@ public class Task14 {
             }
         }
         return arr;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        Lab1Console.printArray(insertionSort(Lab1Console.readArray(input)));
     }
 }

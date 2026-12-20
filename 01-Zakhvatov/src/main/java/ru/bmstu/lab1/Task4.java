@@ -1,5 +1,7 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 4. Все индексы элемента.
  */
@@ -20,5 +22,11 @@ public class Task4 {
             }
         }
         return res;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int[] arr = Lab1Console.readArray(input);
+        Lab1Console.printArray(findAll(arr, input.nextInt()));
     }
 }

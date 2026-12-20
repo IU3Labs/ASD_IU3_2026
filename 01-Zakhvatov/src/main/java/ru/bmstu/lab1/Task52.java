@@ -1,5 +1,7 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 52. Минимум в каждом столбце матрицы.
  */
@@ -21,5 +23,10 @@ public class Task52 {
         }
 
         return res;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        Lab1Console.printArray(colMins(Lab1Console.readMatrix(input)));
     }
 }

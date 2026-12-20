@@ -1,5 +1,7 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 38. Циклический сдвиг влево.
  */
@@ -27,5 +29,11 @@ public class Task38 {
             l++;
             r--;
         }
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int[] arr = Lab1Console.readArray(input);
+        Lab1Console.printArray(rotateLeft(arr, input.nextInt()));
     }
 }

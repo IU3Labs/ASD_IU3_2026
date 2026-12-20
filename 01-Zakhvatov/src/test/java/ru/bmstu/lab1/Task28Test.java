@@ -39,4 +39,10 @@ public class Task28Test {
         double exp = 15.0;
         Assertions.assertEquals(exp, Task28.findMedian(arr), 1e-9);
     }
+
+    @Test
+    void shouldAverageExtremeCentralValues() {
+        int[] arr = {Integer.MAX_VALUE, Integer.MAX_VALUE};
+        Assertions.assertEquals((double) Integer.MAX_VALUE, Task28.findMedian(arr));
+    }
 }

@@ -1,5 +1,7 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 16. Сортировка по модулю.
  */
@@ -21,5 +23,10 @@ public class Task16 {
             }
         }
         return arr;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        Lab1Console.printArray(sortByAbsoluteValue(Lab1Console.readArray(input)));
     }
 }

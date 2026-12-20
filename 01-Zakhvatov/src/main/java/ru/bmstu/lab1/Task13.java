@@ -1,5 +1,7 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 13. Сортировка выбором.
  */
@@ -18,5 +20,10 @@ public class Task13 {
             arr[minIdx] = tmp;
         }
         return arr;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        Lab1Console.printArray(selectionSort(Lab1Console.readArray(input)));
     }
 }

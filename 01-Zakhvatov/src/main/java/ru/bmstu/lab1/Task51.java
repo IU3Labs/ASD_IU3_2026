@@ -1,5 +1,7 @@
 package ru.bmstu.lab1;
 
+import java.util.Scanner;
+
 /**
  * Задача 51. Максимум в каждой строке матрицы.
  */
@@ -20,5 +22,10 @@ public class Task51 {
         }
 
         return res;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        Lab1Console.printArray(rowMaxes(Lab1Console.readMatrix(input)));
     }
 }

@@ -11,7 +11,7 @@ public class Task49Test {
             {1, 2, 3},
             {4, 5, 6}
         };
-        int[] exp = {6, 15};
+        long[] exp = {6, 15};
         Assertions.assertArrayEquals(exp, Task49.rowSums(matrix));
     }
 
@@ -21,7 +21,7 @@ public class Task49Test {
             {-1, 1},
             {5, -5}
         };
-        int[] exp = {0, 0};
+        long[] exp = {0, 0};
         Assertions.assertArrayEquals(exp, Task49.rowSums(matrix));
     }
 
@@ -31,7 +31,13 @@ public class Task49Test {
             {2, 3},
             {4, 1}
         };
-        int[] exp = {5, 5};
+        long[] exp = {5, 5};
         Assertions.assertArrayEquals(exp, Task49.rowSums(matrix));
+    }
+
+    @Test
+    void shouldSumRowsBeyondIntRange() {
+        int[][] matrix = {{Integer.MAX_VALUE, Integer.MAX_VALUE}};
+        Assertions.assertArrayEquals(new long[]{2L * Integer.MAX_VALUE}, Task49.rowSums(matrix));
     }
 }
