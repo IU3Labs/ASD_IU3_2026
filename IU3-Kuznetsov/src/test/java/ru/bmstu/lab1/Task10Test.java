@@ -19,4 +19,16 @@ class Task10Test {
     void shouldHandleNegativeDivisor() {
         assertEquals("1" + "\n", ConsoleTestSupport.run("4 -4 0 3 5 -2", Task10::main));
     }
+
+    @Test
+    void shouldHandleMinimumLength() {
+        assertEquals("-1\n", ConsoleTestSupport.run("2 -3 -1 2", Task10::main));
+    }
+
+    @Test
+    void shouldHandleMaximumLength() {
+        String input = "99999" + " 1".repeat(99_999) + " 2";
+        String expected = "-1\n";
+        assertEquals(expected, ConsoleTestSupport.run(input, Task10::main));
+    }
 }
