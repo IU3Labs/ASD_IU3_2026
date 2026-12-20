@@ -42,10 +42,10 @@
 Запуск из корня репозитория с JDK 21 и Maven:
 
 ~~~powershell
-mvn -pl IU3-Kuznetsov -am clean verify
+mvn -f 32-Kuznetsov/pom.xml clean verify
 ~~~
 
-Результаты JUnit находятся в IU3-Kuznetsov/target/surefire-reports, актуальный отчёт JaCoCo — в IU3-Kuznetsov/target/site/jacoco/index.html. На странице пакета можно открыть класс и проверить непокрытые методы.
+Результаты JUnit находятся в 32-Kuznetsov/target/surefire-reports, актуальный отчёт JaCoCo — в 32-Kuznetsov/target/site/jacoco/index.html. На странице пакета можно открыть класс и проверить непокрытые методы.
 
 <!-- measured-coverage -->
 
